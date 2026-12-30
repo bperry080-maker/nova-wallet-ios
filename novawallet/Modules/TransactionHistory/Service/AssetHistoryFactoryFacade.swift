@@ -55,7 +55,11 @@ final class AssetHistoryFacade {
                 option.parameters?.assetType?.stringValue == chainAsset.asset.type
         }
 
-        guard filter.contains(.transfers), let url = optApi?.url else {
+        let url = chainAsset.chain.chainId == KnowChainId.base
+            ? URL(string: "https://api.etherscan.io/v2/api")
+            : optApi?.url
+
+        guard filter.contains(.transfers), let url = url else {
             return nil
         }
 
@@ -79,7 +83,11 @@ final class AssetHistoryFacade {
             option.serviceType == AssetHistoryServiceType.etherscan.rawValue
         }
 
-        guard let url = optApi?.url else {
+        let url = chainAsset.chain.chainId == KnowChainId.base
+            ? URL(string: "https://api.etherscan.io/v2/api")
+            : optApi?.url
+
+        guard let url = url else {
             return nil
         }
 
