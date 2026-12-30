@@ -55,7 +55,7 @@ final class AssetHistoryFacade {
                 option.parameters?.assetType?.stringValue == chainAsset.asset.type
         }
 
-        let url = chainAsset.chain.chainId == KnowChainId.base
+        let url = [KnowChainId.ethereum, KnowChainId.base].contains(chainAsset.chain.chainId)
             ? URL(string: "https://api.etherscan.io/v2/api")
             : optApi?.url
 
@@ -83,7 +83,7 @@ final class AssetHistoryFacade {
             option.serviceType == AssetHistoryServiceType.etherscan.rawValue
         }
 
-        let url = chainAsset.chain.chainId == KnowChainId.base
+        let url = [KnowChainId.ethereum, KnowChainId.base].contains(chainAsset.chain.chainId)
             ? URL(string: "https://api.etherscan.io/v2/api")
             : optApi?.url
 
