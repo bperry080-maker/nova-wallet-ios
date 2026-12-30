@@ -49,6 +49,24 @@ class EtherscanBaseOperationFactory {
         return CompoundOperationWrapper(targetOperation: operation)
     }
 
+    func queryItems(_ items: [URLQueryItem]) -> [URLQueryItem] {
+        var result = items
+
+        guard chainId.hasPrefix("eip155:") else {
+            return result
+        }
+
+        let numericChainId = String(chainId.dropFirst("eip155:".count))
+
+        guard Int(numericChainId) != nil else {
+            return result
+        }
+
+        result.append(URLQueryItem(name: "chainid", value: numericChainId))
+
+        return result
+    }
+
     func preparePagination(from pagination: Pagination) -> EtherscanPagination? {
         let context = EtherscanHistoryContext(context: pagination.context ?? [:], defaultOffset: pagination.count)
 
