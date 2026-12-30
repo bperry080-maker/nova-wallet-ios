@@ -30,7 +30,7 @@ private extension EtherscanNativeOperationFactory {
             return nil
         }
 
-        components.queryItems = [
+        components.queryItems = queryItems([
             URLQueryItem(name: "action", value: info.action),
             URLQueryItem(name: "address", value: info.address),
             URLQueryItem(name: "module", value: info.module),
@@ -38,7 +38,7 @@ private extension EtherscanNativeOperationFactory {
             URLQueryItem(name: "offset", value: String(info.offset)),
             URLQueryItem(name: "sort", value: info.sort),
             URLQueryItem(name: "apikey", value: EtherscanKeys.getApiKey(for: chainId))
-        ]
+        ])
 
         return components.url
     }
